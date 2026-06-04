@@ -38,6 +38,10 @@ interface CalendarSyncContextType {
   weekStart: Date;
   goToPrevWeek: () => void;
   goToNextWeek: () => void;
+  goToPrevDay: () => void;
+  goToNextDay: () => void;
+  goToPrevMonth: () => void;
+  goToNextMonth: () => void;
   localAppEvents: LocalAppEvent[];
   addLocalAppEvent: (event: LocalAppEvent) => void;
   createGoogleCalendarEvent: (params: CreateGoogleEventParams) => Promise<boolean>;
@@ -135,13 +139,11 @@ export function CalendarSyncProvider({ children }: { children: React.ReactNode }
     });
   };
 
-  const goToNextWeek = () => {
-    setWeekStart(prev => {
-      const d = new Date(prev);
-      d.setDate(d.getDate() + 7);
-      return d;
-    });
-  };
+  const goToNextWeek = () => setWeekStart(prev => { const d = new Date(prev); d.setDate(d.getDate() + 7); return d; });
+  const goToPrevDay = () => setWeekStart(prev => { const d = new Date(prev); d.setDate(d.getDate() - 1); return d; });
+  const goToNextDay = () => setWeekStart(prev => { const d = new Date(prev); d.setDate(d.getDate() + 1); return d; });
+  const goToPrevMonth = () => setWeekStart(prev => { const d = new Date(prev); d.setMonth(d.getMonth() - 1); return d; });
+  const goToNextMonth = () => setWeekStart(prev => { const d = new Date(prev); d.setMonth(d.getMonth() + 1); return d; });
 
   const addLocalAppEvent = (event: LocalAppEvent) => {
     setLocalAppEvents(prev => [...prev, event]);
@@ -197,6 +199,10 @@ export function CalendarSyncProvider({ children }: { children: React.ReactNode }
       weekStart,
       goToPrevWeek,
       goToNextWeek,
+      goToPrevDay,
+      goToNextDay,
+      goToPrevMonth,
+      goToNextMonth,
       localAppEvents,
       addLocalAppEvent,
       createGoogleCalendarEvent,

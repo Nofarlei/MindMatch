@@ -12,12 +12,15 @@ import { CoursesPage } from './pages/CoursesPage';
 import { CourseDetailPage } from './pages/CourseDetailPage';
 import { LoginPage } from './pages/LoginPage';
 import { PracticePage } from './pages/PracticePage';
+import { SettingsPage } from './pages/SettingsPage';
+import { CommunityPage } from './pages/CommunityPage';
+import { CalendarSyncProvider } from './contexts/CalendarSyncContext';
 
 function AppContent() {
   const { isAuthenticated, user, loginWithGoogle, loginWithEmail, registerWithEmail, logout, loading } = useAuth();
 
   const [currentPage, setCurrentPage] = useState<
-    'home' | 'dashboard' | 'profile' | 'analysis' | 'tutor' | 'calendar' | 'courses' | 'practice' | 'course-detail'
+    'home' | 'dashboard' | 'profile' | 'analysis' | 'tutor' | 'calendar' | 'courses' | 'practice' | 'course-detail' | 'settings' | 'community'
   >('home');
 
   const [selectedCourseId, setSelectedCourseId] = useState<string>('');
@@ -119,6 +122,8 @@ function AppContent() {
       )}
       {currentPage === 'analysis' && <AnalysisPage />}
       {currentPage === 'profile' && <ProfilePage />}
+      {currentPage === 'settings' && <SettingsPage />}
+      {currentPage === 'community' && <CalendarSyncProvider><CommunityPage /></CalendarSyncProvider>}
       {currentPage === 'practice' && (
         <PracticePage
           courseId={practiceCourseId}

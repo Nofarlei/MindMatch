@@ -6,6 +6,7 @@ import { Button } from './ui/button';
 import { BookOpen } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
+
 interface Course {
   courseId: string;
   title: string;
@@ -34,7 +35,7 @@ const COURSE_META: Record<string, { title: string; color: string }> = {
 };
 
 export function CoursesList({ onOpenPractice, onNavigateToCourses }: CoursesListProps) {
-  const { user } = useAuth();
+  const { user, removeUserCourse } = useAuth();
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -145,6 +146,7 @@ export function CoursesList({ onOpenPractice, onNavigateToCourses }: CoursesList
             <CourseCard
               {...course}
               onContinue={() => onOpenPractice?.(course.courseId)}
+              onRemove={() => removeUserCourse(course.courseId)}
             />
           </div>
         ))}

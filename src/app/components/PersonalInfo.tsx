@@ -1,4 +1,4 @@
-import { Mail, Calendar, GraduationCap, MapPin, Phone, Hash } from 'lucide-react';
+import { Mail, Calendar, GraduationCap, MapPin, Phone } from 'lucide-react';
 import { Card } from './ui/card';
 
 interface PersonalInfoProps {
@@ -8,6 +8,7 @@ interface PersonalInfoProps {
   institution: string;
   academicYear: string;
   studentId: string;
+  onFullNameChange: (v: string) => void;
   onPhoneChange: (v: string) => void;
   onInstitutionChange: (v: string) => void;
   onAcademicYearChange: (v: string) => void;
@@ -22,7 +23,7 @@ const readonlyClass =
 export function PersonalInfo({
   fullName, email,
   phone, institution, academicYear, studentId,
-  onPhoneChange, onInstitutionChange, onAcademicYearChange, onStudentIdChange,
+  onFullNameChange, onPhoneChange, onInstitutionChange, onAcademicYearChange, onStudentIdChange,
 }: PersonalInfoProps) {
   return (
     <Card className="p-8 border-gray-100">
@@ -60,20 +61,6 @@ export function PersonalInfo({
               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
             </div>
           </div>
-          <div className="text-right">
-            <label className="text-sm text-gray-600 block mb-1.5">מספר סטודנט</label>
-            <div className="relative">
-              <input
-                type="text"
-                value={studentId}
-                onChange={e => onStudentIdChange(e.target.value)}
-                placeholder="2024-00000"
-                dir="ltr"
-                className={`${fieldClass} pl-10`}
-              />
-              <Hash className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-            </div>
-          </div>
         </div>
 
         {/* Institution + Year — editable */}
@@ -81,14 +68,38 @@ export function PersonalInfo({
           <div className="text-right">
             <label className="text-sm text-gray-600 block mb-1.5">מוסד לימודים</label>
             <div className="relative">
-              <input
-                type="text"
+              <select
                 value={institution}
                 onChange={e => onInstitutionChange(e.target.value)}
-                placeholder="שם המוסד"
                 dir="rtl"
-                className={`${fieldClass} pr-10`}
-              />
+                className={`${fieldClass} pr-10 appearance-none`}
+              >
+                <option value="">בחרי מוסד לימודים...</option>
+                <optgroup label="אוניברסיטאות">
+                  <option>אוניברסיטת תל אביב</option>
+                  <option>האוניברסיטה העברית בירושלים</option>
+                  <option>אוניברסיטת בר-אילן</option>
+                  <option>אוניברסיטת חיפה</option>
+                  <option>אוניברסיטת בן-גוריון בנגב</option>
+                  <option>אוניברסיטת אריאל בשומרון</option>
+                  <option>האוניברסיטה הפתוחה</option>
+                  <option>הטכניון - מכון טכנולוגי לישראל</option>
+                </optgroup>
+                <optgroup label="מכללות אקדמיות">
+                  <option>המכללה האקדמית תל אביב-יפו (MTA)</option>
+                  <option>מכללת אפקה - המכללה האקדמית להנדסה בתל אביב</option>
+                  <option>מכללת רופין</option>
+                  <option>המכללה האקדמית נתניה</option>
+                  <option>המכללה האקדמית ספיר</option>
+                  <option>המכללה האקדמית עמק יזרעאל</option>
+                  <option>המכללה האקדמית כנרת</option>
+                  <option>המכללה האקדמית גליל מערבי</option>
+                  <option>מכללת אשקלון</option>
+                  <option>המרכז האקדמי פרס</option>
+                  <option>המכללה האקדמית הדסה</option>
+                  <option>מכללת סמי שמעון</option>
+                </optgroup>
+              </select>
               <MapPin className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
             </div>
           </div>

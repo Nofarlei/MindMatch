@@ -11,6 +11,7 @@ const legendItems = [
 export function EventLegend() {
   return (
     <div className="flex items-center gap-6 justify-start mb-4">
+      <div className="text-sm text-gray-600 font-medium">מקרא:</div>
       {legendItems.map((item, index) => {
         const Icon = item.icon;
         return (
@@ -22,7 +23,6 @@ export function EventLegend() {
           </div>
         );
       })}
-      <div className="text-sm text-gray-600 font-medium">:מקרא</div>
     </div>
   );
 }

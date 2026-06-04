@@ -6,6 +6,22 @@ import { useAuth } from '../contexts/AuthContext';
 interface Message {
   role: 'user' | 'assistant';
   content: string;
+  timestamp: number;
+}
+
+function formatDateLabel(ts: number): string {
+  const d = new Date(ts);
+  const today = new Date();
+  const yesterday = new Date();
+  yesterday.setDate(today.getDate() - 1);
+
+  if (d.toDateString() === today.toDateString()) return 'היום';
+  if (d.toDateString() === yesterday.toDateString()) return 'אתמול';
+  return d.toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function isSameDay(a: number, b: number) {
+  return new Date(a).toDateString() === new Date(b).toDateString();
 }
 
 interface AITutorPageProps {
@@ -152,7 +168,7 @@ export function AITutorPage({ courseId: initialCourseId }: AITutorPageProps) {
     setInput('');
     setError('');
 
-    const userMsg: Message = { role: 'user', content: text };
+    const userMsg: Message = { role: 'user', content: text, timestamp: Date.now() };
     const updatedMsgs = [...messages, userMsg];
 
     setConversations(prev => ({ ...prev, [activeCourseId]: updatedMsgs }));
@@ -160,7 +176,7 @@ export function AITutorPage({ courseId: initialCourseId }: AITutorPageProps) {
 
     try {
       const reply = await callAI(updatedMsgs, activeCourse?.title || activeCourseId);
-      const aiMsg: Message = { role: 'assistant', content: reply };
+      const aiMsg: Message = { role: 'assistant', content: reply, timestamp: Date.now() };
       setConversations(prev => ({
         ...prev,
         [activeCourseId]: [...updatedMsgs, aiMsg],
@@ -311,9 +327,23 @@ export function AITutorPage({ courseId: initialCourseId }: AITutorPageProps) {
                 </div>
               )}
 
-              {messages.map((msg, i) => (
-                <MessageBubble key={i} msg={msg} userName={userName} />
-              ))}
+              {messages.map((msg, i) => {
+                const showDate = i === 0 || !isSameDay(messages[i - 1].timestamp || 0, msg.timestamp || 0);
+                return (
+                  <div key={i}>
+                    {showDate && (
+                      <div className="flex items-center gap-3 my-4">
+                        <div className="flex-1 h-px bg-gray-200" />
+                        <span className="text-xs text-gray-400 bg-gray-100 px-3 py-1 rounded-full flex-shrink-0">
+                          {formatDateLabel(msg.timestamp || Date.now())}
+                        </span>
+                        <div className="flex-1 h-px bg-gray-200" />
+                      </div>
+                    )}
+                    <MessageBubble msg={msg} userName={userName} />
+                  </div>
+                );
+              })}
 
               {isLoading && (
                 <div className="flex items-start gap-3">
